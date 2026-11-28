@@ -117,3 +117,5 @@ export {searchTaxFilings,getTaxFilingHistory,getTaxFiling,getWageStatementTotals
 export {getFilingCalendar,setFilingSchedule,openBusinessTaxAccount,saveBusinessTaxReturn,reviewBusinessTaxReturn,requestFilingExtension,decideFilingExtension,listFilingExtensions,issueWageStatement,listWageStatements} from "./business-tax.js";
 export {createInformationRequest,updateInformationRequest,listInformationRequests,getInformationRequest,saveExaminationWorkpaper,getExaminationWorkpapers,previewExaminationAdjustment,collectionAction,getCollectionDetails,getCaseAssessment} from "./case-services.js";
 export {getAgencyWorkload,getTaxpayerActionCenter,getPortalNotice,listPortalNotices,findOperationsTaxpayer} from "./action-center.js";
+
+export {listInstitutionalRecords,createInstitutionalRecord,decideInstitutionalRecord} from "./institutional.js";
