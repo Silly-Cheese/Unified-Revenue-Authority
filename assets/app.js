@@ -48,6 +48,7 @@ function formatDate(ts){try{if(!ts)return "—";return new Date(ts.toDate?ts.toD
 function toast(message,bad=false){document.querySelector(".toast")?.remove();const el=document.createElement("div");el.className="toast"+(bad?" bad":"");el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),4200);}
 function authError(e){const raw=e?.code||"";if(raw.includes("email-already-in-use"))return "An account already uses this name. Please sign in or choose another fictional name.";if(raw.includes("invalid-credential")||raw.includes("wrong-password")||raw.includes("user-not-found"))return "Incorrect name or password.";if(raw.includes("too-many-requests"))return "Too many attempts. Try again later.";if(raw.includes("network-request-failed"))return "Network unavailable. Check your internet connection.";return e?.message||"Something went wrong. Please try again.";}
 function renderAuth(err=""){
+ state.institution=null;state.modern=null;
  resetTaxWorkspace();
  resetOperations();
  document.querySelectorAll(".modal-backdrop,#global-command,#ura-notification-panel").forEach(node=>node.remove());
@@ -206,7 +207,7 @@ const modules=[
  ["Simulation engine","layers","Active","Generated fictional taxpayers, businesses, events and workload."],
  ["Executive intelligence","chart","Active","Agency analytics, reports, controls and advanced administration."]
 ];
-function modulesPage(){return pageHeader("Agency divisions","A connected institutional platform, delivered in six planned generations.")+'<div class="module-grid">'+modules.map(m=>'<div class="card module"><div class="module-icon">'+icon(m[1])+'</div><h3>'+esc(m[0])+'</h3><p>'+esc(m[3])+'</p><div class="lock">'+esc(m[2])+'</div></div>').join("")+'</div>';}
+function modulesPage(){return pageHeader("Agency divisions","A connected institutional platform · URA 2.0")+'<div class="module-grid">'+modules.map(m=>'<div class="card module"><div class="module-icon">'+icon(m[1])+'</div><h3>'+esc(m[0])+'</h3><p>'+esc(m[3])+'</p><div class="lock">'+esc(m[2])+'</div></div>').join("")+'</div>';}
 function modal(title,body,onBind){
  const el=document.createElement("div");el.className="modal-backdrop";el.innerHTML='<section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modal-top"><h2>'+esc(title)+'</h2><button class="icon-button" data-close aria-label="Close">'+icon("close")+'</button></div>'+body+'</section>';document.body.append(el);el.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>el.remove()));el.addEventListener("click",e=>{if(e.target===el)el.remove();});onBind?.(el);return el;
 }
