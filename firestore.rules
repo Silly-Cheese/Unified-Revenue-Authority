@@ -63,6 +63,7 @@ service cloud.firestore {
   match /uraBudgetEntries/{id} { allow read, write: if false; }
   match /uraFormTemplates/{id} { allow read, write: if false; }
   match /uraFormResponses/{id} { allow read, write: if false; }
+  match /uraNotifications/{id} { allow read, write: if false; }
   match /institutionalRecords/{id} { allow read, write: if false; }
   match /system/{id} {
    allow read, write: if false;
