@@ -1,3 +1,4 @@
+import {institutionalPages,institutionNav,institutionLoad,institutionHTML,institutionBind} from "./institutional.js";
 import {auth,db} from "./firebase.js";
 import {taxPages,taxPageHTML,taxPageBind,taxLoad,resetTaxWorkspace} from "./tax.js";
 import {treasuryPages,treasuryPageHTML,treasuryPageBind,treasuryLoad} from "./treasury.js";
@@ -70,9 +71,11 @@ function visiblePages(){
  pages.splice(isStaff()?6:2,0,["business-taxes","bank","Business tax accounts"],["calendar","clock","Tax calendar"],["wage-statements","file","Wage statements"],["notices","file","Notices & responses"]);
  if(isCommissioner()){pages.splice(2,0,["staff","shield","Personnel & roles"]);pages.push(["taxpolicy","settings","Tax policy"]);}
  if(state.me?.role==="staff"){const i=pages.findIndex(p=>p[0]==="investigations");if(i!==-1)pages.splice(i,1);}
+ pages.push(...institutionNav(state));
  return pages;
 }
 const navSections=[
+ ["Institutional operations",institutionalPages],
  ["Overview",["dashboard","executive"]],
  ["Taxpayer services",["registry","taxpayers","dossier","filings","processing","assessments","business-taxes","calendar","wage-statements","notices","documents"]],
  ["Treasury",["treasury","payments","refunds","plans","ledger"]],
@@ -97,7 +100,7 @@ function renderShell(){
  if(!state.me){renderAuth();return;}
  const title={dashboard:"Command center",taxpayers:"Taxpayer registry",staff:"Personnel management",activity:"Activity & audit",account:"My account",modules:"Agency divisions",filings:"Tax filings",processing:"Return processing",assessments:"Tax assessments",taxpolicy:"Tax policies",treasury:"Treasury command",payments:"Payments & receipts",refunds:"Refund operations",plans:"Payment arrangements",ledger:"General ledger",examinations:"Examinations & audits",appeals:"Administrative appeals",collections:"Revenue collections",investigations:"Special investigations",simulation:"Simulation command",executive:"Executive intelligence",registry:"Enterprise registry",dossier:"Taxpayer dossier",documents:"Document Studio"}[state.page]||visiblePages().find(page=>page[0]===state.page)?.[2]||"Operations";
  const navScroll=app.querySelector(".sidebar")?.scrollTop||0;
- app.innerHTML='<div class="shell">'+sidebar()+(state.menu?'<div class="sidebar-shade" id="shade"></div>':"")+'<div class="workspace"><header class="topbar"><div class="crumb"><button class="mobile-toggle" id="mobile-menu" aria-label="Open navigation">'+icon("menu")+'</button><span>URA</span>'+icon("chevron")+' <strong>'+esc(title)+'</strong></div><div class="top-actions"><button class="e-global-find" id="global-search" type="button" aria-label="Find a module (Control K)">'+icon("search")+' <span class="label">Find a module</span><kbd>Ctrl K</kbd></button><span class="pill">Simulation environment</span><span class="label">'+esc(state.me.displayName)+'</span><span class="avatar" style="width:32px;height:32px">'+esc(initials(state.me.displayName))+'</span></div></header><main class="content">'+pageHTML()+'<div class="mini-footer">UNIFIED REVENUE AUTHORITY · FICTIONAL GOVERNMENT ROLEPLAY</div></main></div></div>';
+ app.innerHTML='<div class="shell">'+sidebar()+(state.menu?'<div class="sidebar-shade" id="shade"></div>':"")+'<div class="workspace"><header class="topbar"><div class="crumb"><button class="mobile-toggle" id="mobile-menu" aria-label="Open navigation">'+icon("menu")+'</button><span>URA</span>'+icon("chevron")+' <strong>'+esc(title)+'</strong></div><div class="top-actions"><button id="ura-theme" class="icon-button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button><button class="e-global-find" id="global-search" type="button" aria-label="Find a module (Control K)">'+icon("search")+' <span class="label">Find a module</span><kbd>Ctrl K</kbd></button><span class="pill">Simulation environment</span><span class="label">'+esc(state.me.displayName)+'</span><span class="avatar" style="width:32px;height:32px">'+esc(initials(state.me.displayName))+'</span></div></header><main class="content">'+pageHTML()+'<div class="mini-footer">UNIFIED REVENUE AUTHORITY · FICTIONAL GOVERNMENT ROLEPLAY</div></main></div></div>';
  app.querySelector(".sidebar").scrollTop=navScroll;
  document.getElementById("logout").addEventListener("click",async()=>{await logout();state.user=null;state.me=null;state.portalOverview=null;state.actionCenter=null;state.overview=null;state.treasuryOverview=null;state.workload=null;state.events=[];state.page="dashboard";renderAuth();});
  document.getElementById("global-search")?.addEventListener("click",showCommandPalette);
@@ -107,6 +110,7 @@ function renderShell(){
  bindPage();
 }
 function pageHTML(){
+ if(institutionalPages.includes(state.page))return institutionHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  if(operationsPages.includes(state.page))return operationsHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  if(taxPages.includes(state.page))return taxPageHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  if(treasuryPages.includes(state.page))return treasuryPageHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
@@ -239,6 +243,8 @@ function viewTaxpayer(id){
  });
 }
 function bindPage(){
+ institutionBind(state,{toast,reload:loadPage});
+ document.getElementById('ura-theme')?.addEventListener('click',()=>{const next=document.documentElement.dataset.uraTheme==='dark'?'light':'dark';document.documentElement.dataset.uraTheme=next;try{localStorage.setItem('ura-theme',next)}catch{}});
  taxPageBind(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  treasuryPageBind(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  casePageBind(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
@@ -268,6 +274,7 @@ async function loadPage(){
  state.loading=true;
  try{
   const jobs=[];
+  if(institutionalPages.includes(state.page))jobs.push(institutionLoad(state));
   if(isStaff()){
    // Avoid loading the command-center aggregate on unrelated pages.
    // This prevents a failing overview request from masking enterprise/registry results.
@@ -369,3 +376,5 @@ authListener(async user=>{
   await enter();
  }catch(e){renderAuth(authError(e));}
 });
+
+try{document.documentElement.dataset.uraTheme=localStorage.getItem("ura-theme")||"light"}catch{}
