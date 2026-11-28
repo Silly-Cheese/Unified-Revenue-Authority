@@ -119,3 +119,5 @@ export {createInformationRequest,updateInformationRequest,listInformationRequest
 export {getAgencyWorkload,getTaxpayerActionCenter,getPortalNotice,listPortalNotices,findOperationsTaxpayer} from "./action-center.js";
 
 export {listInstitutionalRecords,createInstitutionalRecord,decideInstitutionalRecord} from "./institutional.js";
+
+export {listInstitutionalOfficers,assignInstitutionalRecord,getInstitutionalInbox} from "./institutional.js";
