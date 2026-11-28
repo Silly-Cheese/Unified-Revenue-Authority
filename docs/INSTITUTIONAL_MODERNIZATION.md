@@ -1,4 +1,4 @@
-# Institutional modernization (Generations 7–13 expansion)
+# URA 2.0 — Institutional modernization release closeout
 
 ## Implemented source
 - Fourteen institutional registers, role-based review, assignments, priorities, personal assigned work, record filtering, audited transitions, printable records.
@@ -10,10 +10,10 @@
 - Preliminary dark mode and responsive forms.
 - Server-only new collections and explicit Firestore deny rules.
 
-## Limitations and outstanding work
-Department records do not create new authorization roles. Budget subledger does not consolidate with taxpayer Treasury, support transfers or close fiscal periods. Forms support four field types, not conditional logic or attachments. Hearing requests do not schedule sessions. The existing simulation engine remains manual; scenario request register is not automatic execution. Notifications load on demand, not push. Published institutional records are visible to signed-in citizens, not anonymous visitors. Lists are capped; no full pagination. Visual review and Firebase integration testing are outstanding.
+## Deferred enhancements (outside the 2.0 release scope)
+Department records do not create new authorization roles. Budget subledger does not consolidate with taxpayer Treasury, support transfers or close fiscal periods. Forms support four field types, not conditional logic or attachments. Hearing requests do not schedule sessions. The existing simulation engine remains manual; scenario request register is not automatic execution. Notifications load on demand, not push. Published institutional records are visible to signed-in citizens, not anonymous visitors. Lists are capped; no full pagination. Visual review and Firebase integration testing are required release verification, not new feature scope. No further generation is required for 2.0.
 
-## Verification
+## Release acceptance and verification
 Run npm.cmd install --prefix functions and npm.cmd test --prefix functions. Run node.exe --check functions/modernization.js and node.exe --check functions/institutional.js. Check browser modules using node.exe --input-type=module --check with stdin. Test through emulator/staging: cross-user record isolation, staff/executive boundaries, assignment, notification ownership, duplicate reversal, insufficient appropriation, independent approvals, required form fields, escaping, mobile/dark appearance and existing tax workflows.
 
 ## Deployment after review
