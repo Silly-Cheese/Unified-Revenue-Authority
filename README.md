@@ -1,3 +1,11 @@
+# Unified Revenue Authority 2.0 — Institutional Modernization
+
+The modernization feature release closes the expansion cycle with institutional workflows, officer assignments, notifications, departmental administration, a separate simulated budget journal, a structured form builder and workspace enhancements. Existing tax, Treasury, casework and simulation systems remain in place.
+
+See [release scope, limitations and deployment checklist](docs/INSTITUTIONAL_MODERNIZATION.md). This is a fictional roleplay system, not a real government or financial service. Historical generation notes below are retained for reference; their deployment and branch status may be outdated.
+
+---
+
 ## Existing taxpayer → portal account
 
 The Commissioner can now convert a generated NPC or agency-created taxpayer into a **name-and-password portal login** without creating a new taxpayer record. See [Portal Conversion](docs/PORTAL_CONVERSION.md).

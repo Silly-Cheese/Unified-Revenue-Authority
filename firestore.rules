@@ -58,6 +58,13 @@ service cloud.firestore {
   match /simulationEvents/{id} { allow read, write: if false; }
   // Generation 6 immutable executive reporting records are server-controlled.
   match /executiveReports/{id} { allow read, write: if false; }
+  match /uraDepartments/{id} { allow read, write: if false; }
+  match /uraBudgetFunds/{id} { allow read, write: if false; }
+  match /uraBudgetEntries/{id} { allow read, write: if false; }
+  match /uraFormTemplates/{id} { allow read, write: if false; }
+  match /uraFormResponses/{id} { allow read, write: if false; }
+  match /uraNotifications/{id} { allow read, write: if false; }
+  match /institutionalRecords/{id} { allow read, write: if false; }
   match /system/{id} {
    allow read, write: if false;
   }
