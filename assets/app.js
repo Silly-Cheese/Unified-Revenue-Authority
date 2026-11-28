@@ -1,3 +1,4 @@
+import {modernPages,modernNav,modernLoad,modernHTML,modernBind} from "./modernization.js";
 import {institutionalPages,institutionNav,institutionLoad,institutionHTML,institutionBind} from "./institutional.js";
 import {auth,db} from "./firebase.js";
 import {taxPages,taxPageHTML,taxPageBind,taxLoad,resetTaxWorkspace} from "./tax.js";
@@ -71,10 +72,11 @@ function visiblePages(){
  pages.splice(isStaff()?6:2,0,["business-taxes","bank","Business tax accounts"],["calendar","clock","Tax calendar"],["wage-statements","file","Wage statements"],["notices","file","Notices & responses"]);
  if(isCommissioner()){pages.splice(2,0,["staff","shield","Personnel & roles"]);pages.push(["taxpolicy","settings","Tax policy"]);}
  if(state.me?.role==="staff"){const i=pages.findIndex(p=>p[0]==="investigations");if(i!==-1)pages.splice(i,1);}
- pages.push(...institutionNav(state));
+ pages.push(...institutionNav(state),...modernNav(state));
  return pages;
 }
 const navSections=[
+ ["Institutional management",modernPages],
  ["Institutional operations",institutionalPages],
  ["Overview",["dashboard","executive"]],
  ["Taxpayer services",["registry","taxpayers","dossier","filings","processing","assessments","business-taxes","calendar","wage-statements","notices","documents"]],
@@ -110,6 +112,7 @@ function renderShell(){
  bindPage();
 }
 function pageHTML(){
+ if(modernPages.includes(state.page))return modernHTML(state,{pageHeader});
  if(institutionalPages.includes(state.page))return institutionHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  if(operationsPages.includes(state.page))return operationsHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
  if(taxPages.includes(state.page))return taxPageHTML(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
@@ -243,6 +246,7 @@ function viewTaxpayer(id){
  });
 }
 function bindPage(){
+ modernBind(state,{toast,reload:loadPage});
  institutionBind(state,{toast,reload:loadPage});
  document.getElementById('ura-theme')?.addEventListener('click',()=>{const next=document.documentElement.dataset.uraTheme==='dark'?'light':'dark';document.documentElement.dataset.uraTheme=next;try{localStorage.setItem('ura-theme',next)}catch{}});
  taxPageBind(state,{pageHeader,icon,modal,toast,renderShell,reload:loadPage,state});
@@ -274,6 +278,7 @@ async function loadPage(){
  state.loading=true;
  try{
   const jobs=[];
+  if(modernPages.includes(state.page))jobs.push(modernLoad(state));
   if(institutionalPages.includes(state.page))jobs.push(institutionLoad(state));
   if(isStaff()){
    // Avoid loading the command-center aggregate on unrelated pages.
