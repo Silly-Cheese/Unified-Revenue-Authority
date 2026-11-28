@@ -16,6 +16,17 @@ import {collection,getDocs,query,orderBy,limit} from "https://www.gstatic.com/fi
 const app=document.getElementById("app");
 const state={user:null,me:null,authMode:"login",authBusy:false,page:"dashboard",routeTarget:"",loading:false,overview:null,portalOverview:null,taxpayers:[],users:[],events:[],search:"",menu:false};
 const paths={
+"clipboard":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"m8 12 2 2 5-5M8 17h8\"/>",
+"crown":"<path d=\"m3 7 5 4 4-7 4 7 5-4-2 12H5zM5 22h14\"/>",
+"heart":"<path d=\"M20 5c-3-3-6-1-8 2-2-3-5-5-8-2-5 5 3 11 8 15 5-4 13-10 8-15z\"/>",
+"shield-alert":"<path d=\"m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6zM12 7v6m0 4h.01\"/>",
+"scale":"<path d=\"M12 3v18M5 21h14M3 7h18M6 7l-4 8h8zM18 7l-4 8h8z\"/>",
+"scroll":"<path d=\"M6 3h13a3 3 0 0 1 0 6h-2v10a2 2 0 0 1-2 2H5a3 3 0 0 1 0-6h2V6a3 3 0 0 0-3-3zM9 9h5m-5 4h5m-7 6h10\"/>",
+"megaphone":"<path d=\"M3 9v6h5l12 5V4L8 9zM8 15l2 6h3l-2-5M8 9v6\"/>",
+"archive":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 8v13h14V8m-10 5h6\"/>",
+"file-plus":"<path d=\"M5 3h9l5 5v13H5zM14 3v6h5M12 12v6m-3-3h6\"/>",
+"building":"<path d=\"M3 21h18M5 21V3h14v18M9 7h1m4 0h1M9 11h1m4 0h1M10 21v-5h4v5\"/>",
+"orbit":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><ellipse cx=\"12\" cy=\"12\" rx=\"11\" ry=\"5\" transform=\"rotate(45 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"11\" ry=\"5\" transform=\"rotate(-45 12 12)\"/>",
  landmark:'<path d="m3 10 9-6 9 6M4 10h16M6 10v9M10 10v9M14 10v9M18 10v9M3 21h18"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16 4a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87"/>',
