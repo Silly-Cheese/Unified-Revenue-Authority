@@ -1,9 +1,20 @@
-# Institutional modernization — initial increment
+# Institutional modernization (Generations 7–13 expansion)
 
-Adds fourteen role-aware institutional record registers, callable create/list/decision workflows, audit events, printed fictional records and a preliminary dark theme. Budget and expenditure requests are proposals only; they do not affect the existing ledger. Personnel actions do not grant permissions; form templates are text specifications, not executable form builders. Simulation requests do not execute scenarios. Existing Firebase rules deny access to the new collection by default. Citizen records are ownership filtered; approved published directives, regulations and memoranda are visible to signed-in citizens. Lists are capped at 200, with a sample notice when more exist.
+## Implemented source
+- Fourteen institutional registers, role-based review, assignments, priorities, personal assigned work, record filtering, audited transitions, printable records.
+- Department registry with Commissioner-managed activation and editing.
+- Independent budget subledger: fiscal funds, appropriations, expenditures, independent approval, balanced journal lines and exact reversals. No real funds or changes to the original tax Treasury.
+- Structured form builder with text, number, date and checkbox fields; immutable template snapshots in submissions, retirement, printable responses.
+- Institutional dashboard with capped sample totals.
+- Private in-app notifications for assignment and decision changes; mark as read.
+- Preliminary dark mode and responsive forms.
+- Server-only new collections and explicit Firestore deny rules.
 
-## Verification before merging
-Run `npm.cmd install --prefix functions`, `npm.cmd test --prefix functions`, `node --check functions/institutional.js`, and `node --input-type=module --check` with the contents of assets/institutional.js and assets/app.js on stdin. Test via Firebase emulator or a staging project: citizen ownership, staff and executive access, publication, rejected transitions, independent financial approval, escaped print text, logout and route changes. Dark theme needs visual review across existing modules.
+## Limitations and outstanding work
+Department records do not create new authorization roles. Budget subledger does not consolidate with taxpayer Treasury, support transfers or close fiscal periods. Forms support four field types, not conditional logic or attachments. Hearing requests do not schedule sessions. The existing simulation engine remains manual; scenario request register is not automatic execution. Notifications load on demand, not push. Published institutional records are visible to signed-in citizens, not anonymous visitors. Lists are capped; no full pagination. Visual review and Firebase integration testing are outstanding.
 
-## Remaining roadmap
-Actual fund accounting, appropriations and disbursement ledger integration; structured dynamic forms; assignment ownership and unified existing-case queue; hearing scheduling; notifications; role/department configuration; public unauthenticated reporting; automatic simulation extensions; end-to-end verification. No deployment is performed by this branch.
+## Verification
+Run npm.cmd install --prefix functions and npm.cmd test --prefix functions. Run node.exe --check functions/modernization.js and node.exe --check functions/institutional.js. Check browser modules using node.exe --input-type=module --check with stdin. Test through emulator/staging: cross-user record isolation, staff/executive boundaries, assignment, notification ownership, duplicate reversal, insufficient appropriation, independent approvals, required form fields, escaping, mobile/dark appearance and existing tax workflows.
+
+## Deployment after review
+Merge the PR only after validation. From the repo root, git pull origin main, npm.cmd install --prefix functions, npm.cmd test --prefix functions, firebase.cmd deploy --only firestore:rules,functions --project unified-revenue-authority. GitHub Pages remains unchanged. No Firebase Storage. No deployment has been performed by this branch.
