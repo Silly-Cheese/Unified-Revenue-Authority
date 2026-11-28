@@ -123,3 +123,5 @@ export {listInstitutionalRecords,createInstitutionalRecord,decideInstitutionalRe
 export {listInstitutionalOfficers,assignInstitutionalRecord,getInstitutionalInbox} from "./institutional.js";
 
 export {saveUraDepartment,createUraFund,submitUraBudgetEntry,decideUraBudgetEntry,saveUraForm,retireUraForm,submitUraForm,getUraModernization} from "./modernization.js";
+
+export {listUraNotifications,readUraNotification} from "./institutional.js";
