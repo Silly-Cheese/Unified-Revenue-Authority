@@ -121,3 +121,5 @@ export {getAgencyWorkload,getTaxpayerActionCenter,getPortalNotice,listPortalNoti
 export {listInstitutionalRecords,createInstitutionalRecord,decideInstitutionalRecord} from "./institutional.js";
 
 export {listInstitutionalOfficers,assignInstitutionalRecord,getInstitutionalInbox} from "./institutional.js";
+
+export {saveUraDepartment,createUraFund,submitUraBudgetEntry,decideUraBudgetEntry,saveUraForm,retireUraForm,submitUraForm,getUraModernization} from "./modernization.js";
